@@ -90,13 +90,6 @@
   (and (expect-value-p state-ladder) (collect-term-p state-ladder)))
 
 
-(defun solve (input)
-  (format nil "~{~a~}" (apply #'append (process input))))
-
-(defun process (input)
-  (let ((state (get-state-ladder)))
-    (loop for c across input collect (process-character c state))))
-
 (defun process-character (character state-ladder)
   (let ((not-init-p (equal (list :state) state-ladder)))
     (case character
@@ -123,6 +116,13 @@
                              (not (eq character #\")))
                         (collect-term state-ladder)
                         (list (collect-key state-ladder) (string character))))))))
+
+(defun process (input)
+  (let ((state (get-state-ladder)))
+    (loop for c across input collect (process-character c state))))
+
+(defun solve (input)
+  (format nil "~{~a~}" (apply #'append (process input))))
 ```
 
 ## 解答圖示
